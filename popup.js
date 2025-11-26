@@ -29,11 +29,19 @@ function setEnabledUI(enabled) {
   qs('#status').textContent = enabled ? 'Blocking enabled' : 'Blocking disabled';
 }
 
+function setModeUI(mode, redirectUrl) {
+  qs('#modeSelect').value = mode || 'redirect';
+  qs('#redirectInput').value = redirectUrl || '';
+  // show/hide redirect input depending on mode
+  qs('.redirect').style.display = (mode === 'redirect') ? 'flex' : 'none';
+}
+
 function refresh() {
   chrome.runtime.sendMessage({ type: 'getState' }, (resp) => {
     if (!resp) return;
     renderList(resp.domains || []);
     setEnabledUI(resp.enabled);
+    setModeUI(resp.mode, resp.redirectUrl);
   });
 }
 
@@ -48,6 +56,20 @@ qs('#addBtn').addEventListener('click', () => {
 
 qs('#toggleEnabled').addEventListener('change', (e) => {
   chrome.runtime.sendMessage({ type: 'setEnabled', enabled: e.target.checked }, (resp) => {
+    refresh();
+  });
+});
+
+qs('#modeSelect').addEventListener('change', (e) => {
+  const mode = e.target.value;
+  chrome.runtime.sendMessage({ type: 'setMode', mode }, (resp) => {
+    refresh();
+  });
+});
+
+qs('#saveRedirect').addEventListener('click', () => {
+  const url = qs('#redirectInput').value || 'https://leetcode.com';
+  chrome.runtime.sendMessage({ type: 'setRedirectUrl', url }, (resp) => {
     refresh();
   });
 });

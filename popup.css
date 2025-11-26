@@ -1,16 +1,41 @@
-body{font-family: Arial, sans-serif;min-width:260px;margin:0;padding:10px;background:#fff;color:#222}
-.container{display:flex;flex-direction:column;gap:8px}
-h1{font-size:16px;margin:0}
-.add{display:flex;gap:6px}
-.add input{flex:1;padding:6px}
-.add button{padding:6px}
-#domainsList{list-style:none;padding:0;margin:0}
-#domainsList li{display:flex;justify-content:space-between;align-items:center;padding:6px;border-bottom:1px solid #eee}
-#domainsList button{padding:4px 6px}
+body{font-family:Inter, system-ui, Arial, sans-serif;min-width:300px;margin:0;padding:10px;background:transparent;color:#111}
+.container{width:340px;padding:14px;box-sizing:border-box;background:#fff;border-radius:12px;box-shadow:0 8px 24px rgba(31,41,55,0.12)}
+.header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.brand{display:flex;gap:10px;align-items:center}
+.logo{width:36px;height:36px;border-radius:8px;flex:0 0 36px}
+.title{font-weight:700;font-size:14px}
+.subtitle{font-size:11px;color:#6b7280}
+.togglestatus{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.togglestatus #status{font-size:12px;color:#10b981}
+.row{display:flex;gap:8px;margin-bottom:10px}
+.row.small{align-items:center}
+input[type="text"], input[type="url"], input[type="search"], select{flex:1;padding:8px;border:1px solid #e6e6e6;border-radius:8px;background:#fff;font-size:13px}
+button{padding:8px 10px;border-radius:8px;border:0;background:#f3f4f6;cursor:pointer;font-size:13px}
+button.primary{background:#4b7bec;color:#fff}
+.domains{list-style:none;padding:6px 0;margin:8px 0 12px 0;max-height:160px;overflow:auto}
+.domains li{display:flex;justify-content:space-between;align-items:center;padding:8px;border-radius:8px;background:#ffffff;margin-bottom:6px;border:1px solid #eef2f7}
+.domains li .dtext{font-size:13px;color:#111}
+.domains button{background:#ff6b6b;color:#fff;border-radius:6px;padding:6px 8px;border:0}
+.notes{font-size:12px;color:#6b7280}
 .switch{position:relative;display:inline-block;width:44px;height:24px}
 .switch input{opacity:0;width:0;height:0}
-.slider{position:absolute;cursor:pointer;top:0;left:0;right:0;bottom:0;background:#ccc;transition:.2s;border-radius:24px}
-.slider:before{position:absolute;content:"";height:18px;width:18px;left:3px;top:3px;background:white;border-radius:50%;transition:.2s}
-.switch input:checked + .slider{background:#4caf50}
+.slider{position:absolute;cursor:pointer;top:0;left:0;right:0;bottom:0;background:#e5e7eb;transition:.18s;border-radius:24px}
+.slider:before{position:absolute;content:"";height:18px;width:18px;left:3px;top:3px;background:white;border-radius:50%;transition:.18s;box-shadow:0 1px 2px rgba(0,0,0,0.06)}
+.switch input:checked + .slider{background:#34d399}
 .switch input:checked + .slider:before{transform:translateX(20px)}
-.notes{font-size:11px;color:#666}
+.redirect{display:flex;gap:8px}
+h3{margin:8px 0 6px 0;font-size:13px}
+
+/* make redirect controls more compact */
+.redirect input{padding:7px;border-radius:8px}
+.redirect button{padding:7px 10px}
+
+/* custom scrollbar for domain list */
+.domains::-webkit-scrollbar{width:8px}
+.domains::-webkit-scrollbar-track{background:transparent}
+.domains::-webkit-scrollbar-thumb{background:#e2e8f0;border-radius:8px}
+
+/* smaller remove button */
+.domains button{padding:6px 8px;font-size:12px}
+
+@media (max-width:360px){.container{width:300px}}

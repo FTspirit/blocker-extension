@@ -1,0 +1,8 @@
+*{box-sizing:border-box;margin:0;padding:0}
+body,html{height:100%}
+body{font-family:Inter, system-ui, Arial, sans-serif;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);display:flex;align-items:center;justify-content:center;color:#fff}
+.wrap{width:100%;max-width:900px;padding:40px}
+.card{background:linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));border-radius:18px;padding:48px;box-shadow:0 10px 30px rgba(0,0,0,0.2);backdrop-filter: blur(6px)}
+.card h1{font-size:28px;margin-bottom:12px}
+.card p{color:rgba(255,255,255,0.9);margin-bottom:18px}
+.cta{display:inline-block;padding:12px 20px;background:#fff;color:#2b2b2b;border-radius:10px;text-decoration:none;font-weight:600}
